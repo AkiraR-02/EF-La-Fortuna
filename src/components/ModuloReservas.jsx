@@ -149,7 +149,7 @@ export default function ModuloReservas() {
                   <td className="align-middle fw-bold text-white">Mesa 2 · Salón</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado (S/ 40.00)</span>
+                    <span className="modulo-text-muted d-block">Pago (S/ 40.00)</span>
                   </td>
                   <td className="align-middle">
                     <button type="button" className="btn-modulo-outline">Cancelar</button>
@@ -169,7 +169,7 @@ export default function ModuloReservas() {
                   <td className="align-middle fw-bold text-white">Mesa 1 · Salón</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado (S/ 20.00)</span>
+                    <span className="modulo-text-muted d-block">Pago (S/ 20.00)</span>
                   </td>
                   <td className="align-middle">
                     <button type="button" className="btn-modulo-outline">Cancelar</button>
@@ -189,7 +189,7 @@ export default function ModuloReservas() {
                   <td className="align-middle fw-bold text-white">Mesa 3 · Terraza</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado (S/ 40.00)</span>
+                    <span className="modulo-text-muted d-block">Pago (S/ 40.00)</span>
                   </td>
                   <td className="align-middle">
                     <button type="button" className="btn-modulo-outline">Cancelar</button>
@@ -209,7 +209,7 @@ export default function ModuloReservas() {
                   <td className="align-middle fw-bold text-white">Mesa 4 · Terraza</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado (S/ 60.00)</span>
+                    <span className="modulo-text-muted d-block">Pago (S/ 60.00)</span>
                   </td>
                   <td className="align-middle">
                     <button type="button" className="btn-modulo-outline">Cancelar</button>
@@ -229,7 +229,7 @@ export default function ModuloReservas() {
                   <td className="align-middle fw-bold text-white">Mesa 5 · Salón</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado (S/ 20.00)</span>
+                    <span className="modulo-text-muted d-block">Pago (S/ 20.00)</span>
                   </td>
                   <td className="align-middle">
                     <button type="button" className="btn-modulo-outline">Cancelar</button>

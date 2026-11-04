@@ -69,7 +69,7 @@ export default function ModuloResumen() {
                   <td className="align-middle fw-bold text-white">Mesa 2</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado</span>
+                    <span className="modulo-text-muted d-block">Pago</span>
                   </td>
                 </tr>
 
@@ -86,7 +86,7 @@ export default function ModuloResumen() {
                   <td className="align-middle fw-bold text-white">Mesa 1</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado</span>
+                    <span className="modulo-text-muted d-block">Pago</span>
                   </td>
                 </tr>
 
@@ -103,7 +103,7 @@ export default function ModuloResumen() {
                   <td className="align-middle fw-bold text-white">Mesa 3</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado</span>
+                    <span className="modulo-text-muted d-block">Pago</span>
                   </td>
                 </tr>
 
@@ -120,7 +120,7 @@ export default function ModuloResumen() {
                   <td className="align-middle fw-bold text-white">Mesa 4</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado</span>
+                    <span className="modulo-text-muted d-block">Pago</span>
                   </td>
                 </tr>
 
@@ -137,7 +137,7 @@ export default function ModuloResumen() {
                   <td className="align-middle fw-bold text-white">Mesa 5</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago simulado</span>
+                    <span className="modulo-text-muted d-block">Pago</span>
                   </td>
                 </tr>
               </tbody>
