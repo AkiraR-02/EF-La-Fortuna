@@ -1,0 +1,109 @@
+.platos-wrapper {
+  font-family: 'Montserrat', sans-serif;
+  padding: 110px 0 80px 0;
+}
+
+.carta-main-title {
+  font-size: 2.55rem;
+  font-weight: 900;
+}
+
+.carta-subtitle {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #a8a8a8;
+  max-width: 390px;
+}
+
+.carta-search-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #d6d6d6;
+}
+
+.carta-search-input {
+  max-width: 280px;
+  height: 34px;
+  background-color: #dcdcdc;
+  font-size: 0.85rem;
+  color: #111111;
+  outline: none;
+}
+
+.carta-filter-btn {
+  background-color: transparent;
+  color: #cfcfcf;
+  border: 1px solid #4a4a4a;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.carta-filter-btn.active {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+.carta-filter-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.carta-filter-btn.active:hover {
+  color: #000000;
+}
+
+.carta-card {
+  background-color: #181818;
+  border: 1px solid #222222;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carta-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  border-color: #303030;
+}
+
+.carta-img-wrapper {
+  height: 155px;
+  background-color: #121212;
+}
+
+.carta-img {
+  object-fit: cover;
+}
+
+.carta-dish-title {
+  font-size: 1.05rem;
+}
+
+.carta-dish-price {
+  font-size: 0.72rem;
+  color: #b89f6d;
+}
+
+.carta-dish-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  color: #b89f6d;
+}
+
+.carta-dish-desc {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #a8a8a8;
+}
+
+.carta-more-btn {
+  font-size: 0.85rem;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carta-more-btn:hover {
+  background-color: #e8e8e8 !important;
+  transform: translateY(-2px);
+}

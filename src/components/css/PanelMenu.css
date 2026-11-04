@@ -1,0 +1,39 @@
+.panel-topbar {
+  height: 54px;
+  background-color: #161614;
+  border-bottom: 1px solid #22221f;
+  z-index: 1000;
+}
+
+.panel-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.5px;
+}
+
+.panel-sidebar {
+  top: 54px;
+  width: 195px;
+  background-color: #161614;
+  border-right: 1px solid #1f1f1c;
+  z-index: 999;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.panel-sidebar-heading {
+  font-size: 0.76rem;
+  letter-spacing: 0.6px;
+  color: #b58d52;
+}
+
+.panel-nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #b5b5b0;
+  transition: color 0.2s ease;
+}
+
+.panel-nav-link:hover,
+.panel-nav-link.active {
+  color: #ffffff;
+}

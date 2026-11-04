@@ -1,0 +1,91 @@
+.footer-fortuna {
+  background-color: #111111;
+  color: #f0f0f0;
+  font-family: 'Montserrat', sans-serif;
+  border-top: 1px solid #1f1f1f;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+}
+
+.footer-description {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #9e9e9e;
+  max-width: 320px;
+}
+
+.footer-subtitle {
+  font-size: 1.1rem;
+}
+
+.footer-info-block {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #9e9e9e;
+}
+
+.footer-contact-link {
+  color: #9e9e9e;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-link:hover {
+  color: #ffffff;
+  text-decoration: underline !important;
+}
+
+.social-icon-link {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.social-icon-link:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.social-icon-link svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.subscribe-input {
+  border: 1px solid #ffffff;
+  font-size: 0.9rem;
+  color: #333333;
+  outline: none;
+  width: 190px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+
+.subscribe-input:focus {
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+.subscribe-btn {
+  background-color: #000000;
+  border: 1px solid #2a2a2a;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.subscribe-btn:hover {
+  background-color: #1a1a1a;
+  transform: translateY(-1px);
+}
+
+.footer-divider {
+  border-top: 1px solid #333333;
+  opacity: 0.7;
+}
+
+.footer-copyright {
+  font-size: 0.85rem;
+  color: #777777;
+}

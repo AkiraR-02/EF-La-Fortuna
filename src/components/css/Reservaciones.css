@@ -1,0 +1,74 @@
+.reservaciones-wrapper {
+  font-family: 'Montserrat', sans-serif;
+  padding: 115px 0 85px 0;
+}
+
+.reserva-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.8px;
+  color: #b89f6d;
+}
+
+.reserva-main-title {
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.reserva-subtitle {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #a8a8a8;
+  max-width: 310px;
+}
+
+.reserva-form-card {
+  background-color: #191919;
+  border: 1px solid #242424;
+}
+
+.reserva-form-title {
+  font-size: 1.05rem;
+}
+
+.reserva-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #d6d6d6;
+}
+
+.reserva-input {
+  height: 36px;
+  border: 1px solid #ffffff;
+  font-size: 0.85rem;
+  color: #111111;
+  outline: none;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+}
+
+.reserva-textarea {
+  border: 1px solid #ffffff;
+  font-size: 0.85rem;
+  color: #111111;
+  outline: none;
+  resize: none;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+}
+
+.reserva-form-divider {
+  border-top: 1px solid #3a3a3a;
+  opacity: 0.8;
+}
+
+.reserva-submit-btn {
+  border: 1px solid #2a2a2a;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.reserva-submit-btn:hover {
+  background-color: #111111 !important;
+  transform: translateY(-1px);
+}

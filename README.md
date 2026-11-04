@@ -1,70 +1,154 @@
-# Getting Started with Create React App
+# Restaurante La Fortuna — Interfaces Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Proyecto académico de maquetación y diseño de interfaces web para el restaurante de comida peruana **La Fortuna**, que incluye tanto el portal orientado al cliente (inicio, historia, carta de platos, contacto y flujo de reservaciones) como el panel administrativo de gestión (resumen, reservas, mesas, platos, horarios y reportes).
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Datos Académicos
 
-### `npm start`
+| Campo | Detalle |
+| :--- | :--- |
+| **Institución** | Instituto IDAT |
+| **Programa / Área** | Desarrollo de Sistemas Frontend y Backend |
+| **Curso / Unidad Didáctica** | Desarrollo de Interfaces 2 |
+| **Ciclo** | Tercer Ciclo |
+| **Docente** | Darwin Fredy Lopez Sandoya |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Integrantes del Grupo
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Rivera Chachapoyas, Akira Aldair**
+- **Aparicio Quispe, Giancarlos** 
+- **Vargas Rodriguez, Bryan Steven**
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tecnologías Utilizadas
 
-### `npm run build`
+- **React 19** (`create-react-app`)
+- **React Router DOM v7** (navegación entre vistas y modales mediante rutas)
+- **Bootstrap 5.3** (sistema de grillas, utilidades de diseño responsivo, espaciado y tipografía)
+- **CSS3** (hojas de estilo modulares personalizadas para identidad visual del restaurante)
+- **HTML5 Semántico**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Mapa de Rutas del Proyecto
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Para facilitar la revisión del proyecto, a continuación se listan todas las rutas configuradas en `src/App.js`:
 
-### `npm run eject`
+### 1. Portal del Cliente (Público)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Ruta | Componente | Descripción |
+| :--- | :--- | :--- |
+| `/` o `/inicio` | `Inicio.jsx` | Página principal con banner hero, selección destacada del menú y llamada a la acción. |
+| `/nosotros` | `Nosotros.jsx` | Historia del restaurante, propuesta gastronómica y sección de invitación. |
+| `/platos` | `Platos.jsx` | Carta completa de platos con barra de búsqueda y botones de categorías. |
+| `/contacto` | `Contacto.jsx` | Mapa interactivo en Miraflores, dirección, canales de atención, horario y preguntas frecuentes. |
+| `/reservaciones` | `Reservaciones.jsx` | Formulario de solicitud de reserva de mesa con selección de fecha, personas, turno y zona. |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 2. Modales del Flujo de Reserva (Cliente)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Ruta | Componente | Descripción |
+| :--- | :--- | :--- |
+| `/confirmar-reserva` | `ConfirmarReserva.jsx` | Modal de revisión de datos de la reserva y monto total a pagar. |
+| `/ingresar-tarjeta` | `IngresarTarjeta.jsx` | Modal de pasarela simulada para ingreso de datos de tarjeta. |
+| `/pago-confirmado` | `PagoConfirmado.jsx` | Modal de confirmación exitosa de la reserva y pago. |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 3. Panel Administrativo
 
-## Learn More
+> **Nota:** Para acceder directamente al panel administrativo desde el navegador, dirigirse a `/login` o `/resumen`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Ruta | Componente | Descripción |
+| :--- | :--- | :--- |
+| `/login` | `Login.jsx` | Pantalla de inicio de sesión para administradores (el botón *Ingresar* redirige a `/resumen`). |
+| `/resumen` | `ModuloResumen.jsx` | Dashboard general con indicadores clave y tabla de próximas reservas. |
+| `/modulo-reservas` | `ModuloReservas.jsx` | Gestión de reservas registradas con filtros de búsqueda, fecha, personas, mesa y pago. |
+| `/modulo-mesas` | `ModuloMesas.jsx` | Listado de mesas activas, capacidades, zonas y acciones (*Ocultar* / *Eliminar*). |
+| `/agregar-mesa` | `AgregarMesa.jsx` | Modal para registrar una nueva mesa (*Nombre o número*, *Capacidad* y *Zona*). |
+| `/modulo-platos` | `ModuloPlatos.jsx` | Administración de los platos de la carta con imagen, categoría, precio y estado. |
+| `/agregar-plato` | `AgregarPlato.jsx` | Modal para registrar un nuevo plato en la carta con área de carga de imagen. |
+| `/modulo-horarios` | `ModuloHorarios.jsx` | Configuración de días de atención, tiempo fijo de reserva, reservas por mesa y horarios. |
+| `/modulo-reporte` | `ModuloReporte.jsx` | Indicadores de reservas registradas/confirmadas/canceladas y gráfico semanal de ocupación. |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## Estructura del Proyecto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```text
+la_fortuna_interfaces/
+├── public/
+│   ├── img/                        # Imágenes en alta resolución de platos y banners
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── css/                    # Hojas de estilo organizadas por módulo/vista
+│   │   │   ├── Contacto.css
+│   │   │   ├── Footer.css
+│   │   │   ├── Inicio.css
+│   │   │   ├── Login.css
+│   │   │   ├── ModalesReserva.css
+│   │   │   ├── Modulos.css
+│   │   │   ├── Navegacion.css
+│   │   │   ├── Nosotros.css
+│   │   │   ├── PanelMenu.css
+│   │   │   ├── Platos.css
+│   │   │   └── Reservaciones.css
+│   │   ├── AgregarMesa.jsx
+│   │   ├── AgregarPlato.jsx
+│   │   ├── ConfirmarReserva.jsx
+│   │   ├── Contacto.jsx
+│   │   ├── Footer.jsx
+│   │   ├── IngresarTarjeta.jsx
+│   │   ├── Inicio.jsx
+│   │   ├── Login.jsx
+│   │   ├── ModuloHorarios.jsx
+│   │   ├── ModuloMesas.jsx
+│   │   ├── ModuloPlatos.jsx
+│   │   ├── ModuloReporte.jsx
+│   │   ├── ModuloReservas.jsx
+│   │   ├── ModuloResumen.jsx
+│   │   ├── Navegacion.jsx
+│   │   ├── Nosotros.jsx
+│   │   ├── PagoConfirmado.jsx
+│   │   ├── PanelMenu.jsx
+│   │   ├── Platos.jsx
+│   │   └── Reservaciones.jsx
+│   ├── App.js                      # Configuración de rutas principales
+│   └── index.js                    # Punto de entrada de la aplicación
+├── package.json
+└── README.md
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Instalación y Ejecución Local
 
-### Making a Progressive Web App
+Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 1. Clonar el repositorio
 
-### Advanced Configuration
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd la_fortuna_interfaces
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 2. Instalar las dependencias
 
-### Deployment
+Asegúrate de tener instalado [Node.js](https://nodejs.org/) y ejecuta:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```bash
+npm install
+```
 
-### `npm run build` fails to minify
+### 3. Iniciar el servidor de desarrollo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm start
+```
+
+La aplicación se abrirá automáticamente en tu navegador en:
+- **Vista Cliente**: [http://localhost:3000](http://localhost:3000)
+- **Login Administrativo**: [http://localhost:3000/login](http://localhost:3000/login)
+- **Panel Administrativo**: [http://localhost:3000/resumen](http://localhost:3000/resumen)
+
+

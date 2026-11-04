@@ -1,0 +1,102 @@
+.contacto-wrapper {
+  font-family: 'Montserrat', sans-serif;
+  padding: 105px 0 80px 0;
+}
+
+.contacto-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.8px;
+  color: #b89f6d;
+}
+
+.contacto-title {
+  font-size: 2.7rem;
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.contacto-subtitle {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #a8a8a8;
+  max-width: 470px;
+}
+
+.contacto-card {
+  background-color: #191919;
+  border: 1px solid #242424;
+}
+
+.contacto-card-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.6px;
+  color: #b89f6d;
+}
+
+.contacto-card-title {
+  font-size: 1.35rem;
+}
+
+.contacto-map-wrapper {
+  min-height: 280px;
+}
+
+.contacto-card-text p {
+  font-size: 0.84rem;
+  color: #cccccc;
+}
+
+.contacto-label {
+  font-size: 0.72rem;
+  color: #7c7c7c;
+}
+
+.contacto-value {
+  font-size: 0.84rem;
+  color: #d8d8d8;
+}
+
+.contacto-social-link {
+  transition: opacity 0.2s ease;
+}
+
+.contacto-social-link:hover {
+  opacity: 0.75;
+}
+
+.contacto-social-link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.contacto-horario-text {
+  font-size: 0.82rem;
+  color: #b5b5b5;
+}
+
+.contacto-divider {
+  border-top: 1px solid #2c2c2c;
+  opacity: 0.8;
+}
+
+.faq-main-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.faq-list {
+  border-top: 1px solid #2a2a2a;
+}
+
+.faq-item {
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 0.85rem;
+  color: #b8b8b8;
+}
+
+.faq-plus {
+  font-size: 1rem;
+  color: #9e9e9e;
+}
