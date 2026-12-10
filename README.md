@@ -152,3 +152,4 @@ La aplicación se abrirá automáticamente en tu navegador en:
 - **Panel Administrativo**: [http://localhost:3000/resumen](http://localhost:3000/resumen)
 
 
+# EF-La-Fortuna
