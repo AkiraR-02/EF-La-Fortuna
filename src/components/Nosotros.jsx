@@ -9,7 +9,7 @@ export default function Nosotros() {
     <div>
       <Navegacion />
 
-      <div className="nosotros-wrapper bg-black text-white">
+      <div className="nosotros-wrapper">
         <div className="container">
           <div className="row gy-4 align-items-start">
             <div className="col-12 col-lg-6">
@@ -24,13 +24,13 @@ export default function Nosotros() {
                 La Fortuna reúne una carta de sabores peruanos pensada para
                 disfrutar en buena compañía.
               </p>
-              <Link to="/platos" className="nosotros-btn d-inline-block bg-white text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
+              <Link to="/platos" className="nosotros-btn d-inline-block text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
                 Conoce los platos
               </Link>
             </div>
 
             <div className="col-12 col-lg-6">
-              <div className="w-100 overflow-hidden rounded-1">
+              <div className="w-100 overflow-hidden rounded-2">
                 <img
                   src="/img/nosotros-mesa.png"
                   alt="Nuestra mesa en La Fortuna"
@@ -78,7 +78,7 @@ export default function Nosotros() {
               alrededor<br />
               de la mesa
             </h2>
-            <Link to="/reservaciones" className="nosotros-btn d-inline-block bg-white text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
+            <Link to="/reservaciones" className="nosotros-btn d-inline-block text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
               Reserva tu mesa
             </Link>
           </div>

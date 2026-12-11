@@ -9,8 +9,8 @@ export default function Inicio() {
     <div>
       <Navegacion />
 
-      <div className="inicio-wrapper bg-black text-white pb-5">
-        <section className="bg-black">
+      <div className="inicio-wrapper pb-5">
+        <section className="hero-section">
           <div className="hero-box position-relative mx-auto d-flex align-items-center overflow-hidden">
             <img
               src="/img/hero-bg.png"
@@ -19,13 +19,13 @@ export default function Inicio() {
             />
             <div className="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
             <div className="container hero-container position-relative">
-              <div className="hero-content">
+              <div className="hero-content text-white">
                 <h1 className="hero-title text-uppercase mb-4">
                   PEQUEÑOS<br />
                   PLACERES, GRANDES<br />
                   MOMENTOS
                 </h1>
-                <Link to="/nosotros" className="hero-btn d-inline-block bg-white text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
+                <Link to="/nosotros" className="hero-btn d-inline-block text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
                   ¿Quienes somos?
                 </Link>
               </div>
@@ -134,7 +134,7 @@ export default function Inicio() {
             </div>
 
             <div className="text-center mt-5">
-              <Link to="/reservaciones" className="hero-btn d-inline-block bg-white text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
+              <Link to="/reservaciones" className="hero-btn d-inline-block text-dark fw-bold rounded-pill text-decoration-none px-4 py-2">
                 Reserva ya!
               </Link>
             </div>

@@ -46,7 +46,7 @@ export default function Navegacion() {
                 </Link>
               </li>
               <li className="nav-item ms-lg-2">
-                <Link className="btn-reservaciones d-inline-block bg-white text-dark fw-bold rounded-pill text-decoration-none px-4 py-2" to="/reservaciones">
+                <Link className="btn-reservaciones d-inline-block text-dark fw-bold rounded-pill text-decoration-none px-4 py-2" to="/reservaciones">
                   Reservaciones
                 </Link>
               </li>

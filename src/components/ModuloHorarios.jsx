@@ -20,7 +20,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" defaultChecked />
-                <span className="fw-bold text-white">Lunes</span>
+                <span className="fw-bold text-dark">Lunes</span>
               </div>
               <span className="modulo-text-muted d-block">Activo</span>
             </div>
@@ -56,7 +56,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" defaultChecked />
-                <span className="fw-bold text-white">Martes</span>
+                <span className="fw-bold text-dark">Martes</span>
               </div>
               <span className="modulo-text-muted d-block">Activo</span>
             </div>
@@ -92,7 +92,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" defaultChecked />
-                <span className="fw-bold text-white">Miércoles</span>
+                <span className="fw-bold text-dark">Miércoles</span>
               </div>
               <span className="modulo-text-muted d-block">Activo</span>
             </div>
@@ -128,7 +128,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" defaultChecked />
-                <span className="fw-bold text-white">Jueves</span>
+                <span className="fw-bold text-dark">Jueves</span>
               </div>
               <span className="modulo-text-muted d-block">Activo</span>
             </div>
@@ -164,7 +164,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" defaultChecked />
-                <span className="fw-bold text-white">Viernes</span>
+                <span className="fw-bold text-dark">Viernes</span>
               </div>
               <span className="modulo-text-muted d-block">Activo</span>
             </div>
@@ -200,7 +200,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" defaultChecked />
-                <span className="fw-bold text-white">Sábado</span>
+                <span className="fw-bold text-dark">Sábado</span>
               </div>
               <span className="modulo-text-muted d-block">Activo</span>
             </div>
@@ -236,7 +236,7 @@ export default function ModuloHorarios() {
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
                 <input type="checkbox" className="horario-checkbox" />
-                <span className="fw-bold text-white">Domingo</span>
+                <span className="fw-bold text-dark">Domingo</span>
               </div>
               <span className="modulo-text-muted d-block">Desactivado</span>
             </div>

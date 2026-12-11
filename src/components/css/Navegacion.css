@@ -1,8 +1,7 @@
 .header-fortuna {
   z-index: 1000;
-  background-color: rgba(45, 45, 45, 0.55);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background-color: #916479;
+  box-shadow: 0 2px 12px rgba(74, 46, 59, 0.18);
 }
 
 .brand-title {
@@ -23,17 +22,20 @@
 }
 
 .nav-link-item:hover {
-  color: #d4d4d4 !important;
+  color: #EFD39A !important;
 }
 
 .btn-reservaciones {
+  background-color: #EFD39A;
+  color: #2b1f25;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-reservaciones:hover {
-  background-color: #eaeaea !important;
+  background-color: #e3c17d;
+  color: #2b1f25;
   transform: translateY(-1px);
 }

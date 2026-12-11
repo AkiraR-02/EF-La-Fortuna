@@ -18,6 +18,7 @@ import ModuloHorarios from "./components/ModuloHorarios";
 import ModuloReporte from "./components/ModuloReporte";
 import AgregarMesa from "./components/AgregarMesa";
 import AgregarPlato from "./components/AgregarPlato";
+import EditarPlato from "./components/EditarPlato";
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
         <Route path="/modulo-reporte" element={<ModuloReporte />} />
         <Route path="/agregar-mesa" element={<AgregarMesa />} />
         <Route path="/agregar-plato" element={<AgregarPlato />} />
+        <Route path="/editarplato/:id" element={<EditarPlato />} />
       </Routes>
     </Router>
   );

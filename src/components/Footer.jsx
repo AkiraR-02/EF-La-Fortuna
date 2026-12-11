@@ -74,7 +74,7 @@ export default function Footer() {
                 placeholder=""
                 className="subscribe-input bg-white rounded-pill px-3 py-2"
               />
-              <button type="button" className="subscribe-btn text-white fw-semibold rounded-pill px-4 py-2">
+              <button type="button" className="subscribe-btn text-dark fw-semibold rounded-pill px-4 py-2">
                 Subcribirse
               </button>
             </form>

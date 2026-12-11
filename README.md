@@ -1,6 +1,6 @@
-# Restaurante La Fortuna — Interfaces Web
+# Restaurante La Fortuna — Aplicación Web
 
-Proyecto académico de maquetación y diseño de interfaces web para el restaurante de comida peruana **La Fortuna**, que incluye tanto el portal orientado al cliente (inicio, historia, carta de platos, contacto y flujo de reservaciones) como el panel administrativo de gestión (resumen, reservas, mesas, platos, horarios y reportes).
+Proyecto académico de desarrollo de interfaces y conexión con API REST para el restaurante de comida peruana **La Fortuna**. Incluye el portal orientado al cliente (inicio, historia, carta dinámica de platos, contacto con mapa en Miraflores y flujo completo de reservaciones con disponibilidad en tiempo real) y el panel administrativo de gestión (resumen, reservas, mesas, platos, horarios y reportes).
 
 ---
 
@@ -17,24 +17,36 @@ Proyecto académico de maquetación y diseño de interfaces web para el restaura
 ### Integrantes del Grupo
 
 - **Rivera Chachapoyas, Akira Aldair**
-- **Aparicio Quispe, Giancarlos** 
-- **Vargas Rodriguez, Bryan Steven**
+- **De La Cruz Bernaldo, Rosalinda Ermelinda** 
+- **Vega Mateo, Madeley Betsy**
 
 ---
 
 ## Tecnologías Utilizadas
 
 - **React 19** (`create-react-app`)
-- **React Router DOM v7** (navegación entre vistas y modales mediante rutas)
-- **Bootstrap 5.3** (sistema de grillas, utilidades de diseño responsivo, espaciado y tipografía)
-- **CSS3** (hojas de estilo modulares personalizadas para identidad visual del restaurante)
+- **React Router DOM v7** (navegación entre vistas y modales mediante rutas y paso de estado)
+- **Bootstrap 5.3** (sistema de grillas, utilidades responsivas, espaciado y tipografía)
+- **SweetAlert2** (alertas y confirmaciones interactivas en acciones CRUD)
+- **CSS3** (hojas de estilo modulares personalizadas)
 - **HTML5 Semántico**
+- **Backend API REST**: Laravel + MySQL (XAMPP en `http://localhost/idatrestaurant2025/public/api`)
+
+---
+
+## Paleta de Colores
+
+| Elemento | Color | Código Hex |
+| :--- | :--- | :--- |
+| **Navbar, Sidebar y Footer** | Ciruela / Malva | `#916479` |
+| **Fondo Principal** | Crema cálido | `#FFF6EC` |
+| **Botones Principales** | Dorado arena | `#EFD39A` |
 
 ---
 
 ## Mapa de Rutas del Proyecto
 
-Para facilitar la revisión del proyecto, a continuación se listan todas las rutas configuradas en `src/App.js`:
+Todas las rutas configuradas en `src/App.js`:
 
 ### 1. Portal del Cliente (Público)
 
@@ -42,16 +54,16 @@ Para facilitar la revisión del proyecto, a continuación se listan todas las ru
 | :--- | :--- | :--- |
 | `/` o `/inicio` | `Inicio.jsx` | Página principal con banner hero, selección destacada del menú y llamada a la acción. |
 | `/nosotros` | `Nosotros.jsx` | Historia del restaurante, propuesta gastronómica y sección de invitación. |
-| `/platos` | `Platos.jsx` | Carta completa de platos con barra de búsqueda y botones de categorías. |
-| `/contacto` | `Contacto.jsx` | Mapa interactivo en Miraflores, dirección, canales de atención, horario y preguntas frecuentes. |
-| `/reservaciones` | `Reservaciones.jsx` | Formulario de solicitud de reserva de mesa con selección de fecha, personas, turno y zona. |
+| `/platos` | `Platos.jsx` | Carta conectada a la API (`/api/listarplatos`): muestra solo platos activos (*En carta*) con buscador y filtro por categorías. |
+| `/contacto` | `Contacto.jsx` | Mapa embebido de Google Maps en Miraflores, dirección, canales de atención, horario y preguntas frecuentes. |
+| `/reservaciones` | `Reservaciones.jsx` | Formulario conectado a la API: bloquea fechas pasadas, carga capacidades únicas desde `mesa`, ofrece 4 turnos diarios por mesa y filtra mesas activas marcando como no seleccionables las ya reservadas. |
 
 ### 2. Modales del Flujo de Reserva (Cliente)
 
 | Ruta | Componente | Descripción |
 | :--- | :--- | :--- |
-| `/confirmar-reserva` | `ConfirmarReserva.jsx` | Modal de revisión de datos de la reserva y monto total a pagar. |
-| `/ingresar-tarjeta` | `IngresarTarjeta.jsx` | Modal de pasarela simulada para ingreso de datos de tarjeta. |
+| `/confirmar-reserva` | `ConfirmarReserva.jsx` | Modal de revisión con los datos reales ingresados por el cliente y el monto calculado (`S/ 10.00` por persona). |
+| `/ingresar-tarjeta` | `IngresarTarjeta.jsx` | Modal de pago simulado que registra la reserva en MySQL mediante `POST /api/savereservas`. |
 | `/pago-confirmado` | `PagoConfirmado.jsx` | Modal de confirmación exitosa de la reserva y pago. |
 
 ### 3. Panel Administrativo
@@ -62,22 +74,51 @@ Para facilitar la revisión del proyecto, a continuación se listan todas las ru
 | :--- | :--- | :--- |
 | `/login` | `Login.jsx` | Pantalla de inicio de sesión para administradores (el botón *Ingresar* redirige a `/resumen`). |
 | `/resumen` | `ModuloResumen.jsx` | Dashboard general con indicadores clave y tabla de próximas reservas. |
-| `/modulo-reservas` | `ModuloReservas.jsx` | Gestión de reservas registradas con filtros de búsqueda, fecha, personas, mesa y pago. |
-| `/modulo-mesas` | `ModuloMesas.jsx` | Listado de mesas activas, capacidades, zonas y acciones (*Ocultar* / *Eliminar*). |
-| `/agregar-mesa` | `AgregarMesa.jsx` | Modal para registrar una nueva mesa (*Nombre o número*, *Capacidad* y *Zona*). |
-| `/modulo-platos` | `ModuloPlatos.jsx` | Administración de los platos de la carta con imagen, categoría, precio y estado. |
-| `/agregar-plato` | `AgregarPlato.jsx` | Modal para registrar un nuevo plato en la carta con área de carga de imagen. |
+| `/modulo-reservas` | `ModuloReservas.jsx` | Gestión de reservas reales (`GET /api/listareservas`) con filtros en tiempo real (buscar por nombre/teléfono/correo, estado, rango de fechas, personas, mesa y tipo de pago), columna de notas y cancelación (`PUT /api/reservas/{id}`). |
+| `/modulo-mesas` | `ModuloMesas.jsx` | CRUD de mesas (`GET /api/mesas`) mostrando nombre, capacidad, zona, estado (*Activa* / *Oculta*) y acciones funcionales (*Ocultar / Mostrar* y *Eliminar*). |
+| `/agregar-mesa` | `AgregarMesa.jsx` | Modal conectado a `POST /api/savemesas` para registrar nuevas mesas (*Nombre o número*, *Capacidad* y *Zona*). |
+| `/modulo-platos` | `ModuloPlatos.jsx` | CRUD completo de platos (`GET /api/listarplatos`) con imagen, nombre, categoría, precio, estado (*En carta* / *Oculto*) y acciones (*Ocultar / Mostrar*, *Editar* y *Eliminar*). |
+| `/agregar-plato` | `AgregarPlato.jsx` | Modal conectado a `POST /api/saveplatos` para registrar nuevos platos en la carta con imagen por defecto (`/img/platodefault.png`). |
+| `/editarplato/:id` | `EditarPlato.jsx` | Modal conectado a `GET` y `PUT /api/platos/{id}` para actualizar nombre, categoría, precio y estado de un plato existente. |
 | `/modulo-horarios` | `ModuloHorarios.jsx` | Configuración de días de atención, tiempo fijo de reserva, reservas por mesa y horarios. |
-| `/modulo-reporte` | `ModuloReporte.jsx` | Indicadores de reservas registradas/confirmadas/canceladas y gráfico semanal de ocupación. |
+| `/modulo-reporte` | `ModuloReporte.jsx` | Panel simplificado con indicadores generales y 4 tarjetas de reportes (reservas por día, ocupación de mesas, platos más vendidos y horarios más solicitados). |
+
+---
+
+## Endpoints de la API (Laravel)
+
+Base URL: `http://localhost/idatrestaurant2025/public/api`
+
+| Módulo | Método | Endpoint | Acción |
+| :--- | :--- | :--- | :--- |
+| **Platos** | `GET` | `/listarplatos` | Listar todos los platos |
+| **Platos** | `POST` | `/saveplatos` | Registrar un nuevo plato |
+| **Platos** | `GET` | `/platos/{id}` | Obtener un plato por ID |
+| **Platos** | `PUT` | `/platos/{id}` | Actualizar plato o cambiar `estadoplato` |
+| **Platos** | `DELETE` | `/platos/{id}` | Eliminar plato |
+| **Mesas** | `GET` | `/mesas` | Listar todas las mesas |
+| **Mesas** | `POST` | `/savemesas` | Registrar una nueva mesa |
+| **Mesas** | `PUT` | `/mesas/{id}` | Actualizar mesa o cambiar `estadogeneral` |
+| **Mesas** | `DELETE` | `/mesas/{id}` | Eliminar mesa |
+| **Reservas** | `GET` | `/listareservas` | Listar reservas con `JOIN` a `mesa` |
+| **Reservas** | `POST` | `/savereservas` | Registrar una nueva reserva |
+| **Reservas** | `PUT` | `/reservas/{id}` | Cambiar estado de reserva (`estadoreserva`) |
+| **Reservas** | `DELETE` | `/reservas/{id}` | Eliminar reserva |
 
 ---
 
 ## Estructura del Proyecto
 
 ```text
-la_fortuna_interfaces/
+EF-La-Fortuna/
+├── backend/                        # API REST en Laravel
+│   ├── app/Http/Controllers/       # PlatoController, MesaController, ReservaController
+│   ├── app/Models/                 # Plato, Mesa, Reserva
+│   ├── database/
+│   │   └── idatrestaurant.sql      # Script SQL completo de la base de datos MySQL
+│   └── routes/api.php              # Endpoints de la API
 ├── public/
-│   ├── img/                        # Imágenes en alta resolución de platos y banners
+│   ├── img/                        # Imágenes en alta resolución de platos, banners y platodefault.png
 │   └── index.html
 ├── src/
 │   ├── components/
@@ -97,6 +138,7 @@ la_fortuna_interfaces/
 │   │   ├── AgregarPlato.jsx
 │   │   ├── ConfirmarReserva.jsx
 │   │   ├── Contacto.jsx
+│   │   ├── EditarPlato.jsx
 │   │   ├── Footer.jsx
 │   │   ├── IngresarTarjeta.jsx
 │   │   ├── Inicio.jsx
@@ -123,16 +165,14 @@ la_fortuna_interfaces/
 
 ## Instalación y Ejecución Local
 
-Sigue estos pasos para clonar y ejecutar el proyecto en tu entorno local:
-
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd la_fortuna_interfaces
+git clone https://github.com/AkiraR-02/EF-La-Fortuna.git
+cd EF-La-Fortuna
 ```
 
-### 2. Instalar las dependencias
+### 2. Instalar las dependencias del Frontend (React)
 
 Asegúrate de tener instalado [Node.js](https://nodejs.org/) y ejecuta:
 
@@ -140,16 +180,24 @@ Asegúrate de tener instalado [Node.js](https://nodejs.org/) y ejecuta:
 npm install
 ```
 
-### 3. Iniciar el servidor de desarrollo
+### 3. Configurar Base de Datos y Backend (XAMPP / Laravel)
+
+1. Inicia **Apache** y **MySQL** en XAMPP.
+2. En **phpMyAdmin**, crea la base de datos e importa el archivo `backend/database/idatrestaurant.sql`.
+3. Copia la carpeta `backend/` a `C:\xampp\htdocs\idatrestaurant2025`, crea el archivo `.env` a partir de `.env.example` con los datos de tu BD y ejecuta `composer install` dentro de esa carpeta.
+4. Verifica que la API responda en:
+
+```text
+http://localhost/idatrestaurant2025/public/api/test
+```
+
+### 4. Iniciar el servidor de desarrollo
 
 ```bash
 npm start
 ```
 
-La aplicación se abrirá automáticamente en tu navegador en:
+La aplicación se abrirá en tu navegador en:
 - **Vista Cliente**: [http://localhost:3000](http://localhost:3000)
 - **Login Administrativo**: [http://localhost:3000/login](http://localhost:3000/login)
 - **Panel Administrativo**: [http://localhost:3000/resumen](http://localhost:3000/resumen)
-
-
-# EF-La-Fortuna

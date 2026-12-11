@@ -1,58 +1,64 @@
 .login-wrapper {
-  background-color: #333333;
+  background-color: #FFF6EC;
   font-family: 'Montserrat', sans-serif;
 }
 
 .login-card {
-  background-color: #161616;
-  border: 1px solid #242424;
+  background-color: #ffffff;
+  border: 1px solid #e6d8c8;
+  color: #2b1f25;
   max-width: 350px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 32px rgba(74, 46, 59, 0.12);
 }
 
 .login-logo {
   font-family: 'Playfair Display', serif;
   font-size: 1.45rem;
   letter-spacing: 0.5px;
+  color: #916479;
 }
 
 .login-eyebrow {
   font-family: 'Playfair Display', serif;
   font-size: 0.68rem;
   letter-spacing: 0.6px;
-  color: #c59f60;
+  color: #916479;
 }
 
 .login-title {
   font-size: 1.4rem;
+  color: #2b1f25;
 }
 
 .login-subtitle {
-  font-size: 0.68rem;
-  color: #6e6e6e;
+  font-size: 0.72rem;
+  color: #7a6871;
 }
 
 .login-label {
-  font-size: 0.68rem;
-  color: #d0d0d0;
+  font-size: 0.72rem;
+  color: #4a3a42;
 }
 
 .login-input {
-  height: 32px;
-  background-color: #d9d9d9;
+  height: 34px;
+  background-color: #fffbf7;
+  border: 1px solid #d8c7b8;
   font-size: 0.82rem;
-  color: #111111;
+  color: #2b1f25;
   outline: none;
 }
 
 .login-btn {
-  background-color: #c8a265;
+  background-color: #EFD39A;
+  color: #2b1f25;
   font-size: 0.82rem;
-  box-shadow: 0 3px 12px rgba(200, 162, 101, 0.25);
+  box-shadow: 0 3px 10px rgba(74, 46, 59, 0.14);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .login-btn:hover {
-  background-color: #b89154;
+  background-color: #e3c17d;
+  color: #2b1f25;
   transform: translateY(-1px);
 }

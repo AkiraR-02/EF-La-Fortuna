@@ -1,8 +1,160 @@
+import React, { useEffect, useState } from "react";
+import Swal from "sweetalert2";
 import "bootstrap/dist/css/bootstrap.min.css";
 import PanelMenu from "./PanelMenu";
 import "./css/Modulos.css";
 
 export default function ModuloReservas() {
+  const [reservas, setReservas] = useState([]);
+  const [mesas, setMesas] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const [filtros, setFiltros] = useState({
+    buscar: "",
+    estado: "Todas",
+    desde: "",
+    hasta: "",
+    personas: "Cualquiera",
+    mesa: "Todas",
+    pago: "Todos",
+  });
+
+  useEffect(() => {
+    Promise.all([
+      fetch("http://localhost/idatrestaurant2025/public/api/listareservas").then(
+        (res) => res.json()
+      ),
+      fetch("http://localhost/idatrestaurant2025/public/api/mesas").then((res) =>
+        res.json()
+      ),
+    ])
+      .then(([dataReservas, dataMesas]) => {
+        setReservas(Array.isArray(dataReservas) ? dataReservas : []);
+        setMesas(Array.isArray(dataMesas) ? dataMesas : []);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error al cargar reservas:", error);
+        setLoading(false);
+      });
+  }, []);
+
+  const handleFiltroChange = (e) => {
+    const { name, value } = e.target;
+    setFiltros((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const limpiarFiltros = () => {
+    setFiltros({
+      buscar: "",
+      estado: "Todas",
+      desde: "",
+      hasta: "",
+      personas: "Cualquiera",
+      mesa: "Todas",
+      pago: "Todos",
+    });
+  };
+
+  const cancelarReserva = async (objreserva) => {
+    Swal.fire({
+      title: "¿Cancelar reserva?",
+      text: `La reserva de ${objreserva.nombrecliente} pasará a estado Cancelada`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Sí, cancelar",
+      cancelButtonText: "Volver",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const response = await fetch(
+            `http://localhost/idatrestaurant2025/public/api/reservas/${objreserva.idreserva}`,
+            {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ estadoreserva: 0 }),
+            }
+          );
+
+          const data = await response.json();
+
+          if (response.ok) {
+            Swal.fire(
+              "Cancelada",
+              data.message || "Reserva cancelada correctamente",
+              "success"
+            );
+
+            setReservas((prev) =>
+              prev.map((r) =>
+                r.idreserva === objreserva.idreserva
+                  ? { ...r, estadoreserva: 0 }
+                  : r
+              )
+            );
+          } else {
+            Swal.fire(
+              "Error",
+              data.message || "No se pudo cancelar la reserva",
+              "error"
+            );
+          }
+        } catch (error) {
+          Swal.fire("Error", "No se pudo conectar con el servidor", "error");
+        }
+      }
+    });
+  };
+
+  const capacidadesDisponibles = [
+    ...new Set(mesas.map((m) => Number(m.cantidadsillas))),
+  ].sort((a, b) => a - b);
+
+  const reservasFiltradas = reservas.filter((r) => {
+    const texto = filtros.buscar.trim().toLowerCase();
+    const coincideBuscar =
+      !texto ||
+      (r.nombrecliente || "").toLowerCase().includes(texto) ||
+      (r.telefono || "").toLowerCase().includes(texto) ||
+      (r.correo || "").toLowerCase().includes(texto);
+
+    const coincideEstado =
+      filtros.estado === "Todas" ||
+      (filtros.estado === "Confirmada" && Number(r.estadoreserva) === 1) ||
+      (filtros.estado === "Cancelada" && Number(r.estadoreserva) === 0);
+
+    const coincideDesde = !filtros.desde || r.fechareserva >= filtros.desde;
+    const coincideHasta = !filtros.hasta || r.fechareserva <= filtros.hasta;
+
+    const coincidePersonas =
+      filtros.personas === "Cualquiera" ||
+      Number(r.cantidadpersonas) === Number(filtros.personas);
+
+    const coincideMesa =
+      filtros.mesa === "Todas" || String(r.mesa) === String(filtros.mesa);
+
+    const coincidePago =
+      filtros.pago === "Todos" ||
+      (r.tipopago || "").toLowerCase() === filtros.pago.toLowerCase();
+
+    return (
+      coincideBuscar &&
+      coincideEstado &&
+      coincideDesde &&
+      coincideHasta &&
+      coincidePersonas &&
+      coincideMesa &&
+      coincidePago
+    );
+  });
+
+  if (loading) return <p>Cargando datos...</p>;
+
   return (
     <div>
       <PanelMenu />
@@ -11,7 +163,7 @@ export default function ModuloReservas() {
         <span className="modulo-eyebrow d-block fw-bold text-uppercase mb-1">AGENDA</span>
         <h1 className="modulo-title mb-2">Reservas</h1>
         <p className="modulo-subtitle mb-4">
-          Consulta y administra las solicitudes registradas en este navegador.
+          Consulta y administra las solicitudes registradas en el restaurante.
         </p>
 
         <div className="modulo-card p-4">
@@ -20,107 +172,117 @@ export default function ModuloReservas() {
               <label className="modulo-label d-block mb-1">Buscar</label>
               <input
                 type="text"
+                name="buscar"
                 className="modulo-input w-100"
                 placeholder="Nombre o teléfono"
+                value={filtros.buscar}
+                onChange={handleFiltroChange}
               />
             </div>
 
             <div className="col-12 col-md-6 col-lg-3">
               <label className="modulo-label d-block mb-1">Estado</label>
-              <select className="modulo-input w-100">
-                <option>Todas</option>
-                <option>Confirmada</option>
-                <option>Cancelada</option>
+              <select
+                name="estado"
+                className="modulo-input w-100"
+                value={filtros.estado}
+                onChange={handleFiltroChange}
+              >
+                <option value="Todas">Todas</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Cancelada">Cancelada</option>
               </select>
             </div>
 
             <div className="col-12 col-md-6 col-lg-3">
               <label className="modulo-label d-block mb-1">Desde</label>
-              <div className="position-relative">
-                <input
-                  type="text"
-                  className="modulo-input w-100 pe-4"
-                  defaultValue="dd/mm/aaaa"
-                />
-                <svg
-                  viewBox="0 0 24 24"
-                  className="modulo-input-icon"
-                  strokeWidth="2"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-              </div>
+              <input
+                type="date"
+                name="desde"
+                className="modulo-input w-100"
+                value={filtros.desde}
+                onChange={handleFiltroChange}
+              />
             </div>
           </div>
 
           <div className="row g-3 mb-3">
             <div className="col-12 col-md-6 col-lg-3">
               <label className="modulo-label d-block mb-1">Hasta</label>
-              <div className="position-relative">
-                <input
-                  type="text"
-                  className="modulo-input w-100 pe-4"
-                  defaultValue="dd/mm/aaaa"
-                />
-                <svg
-                  viewBox="0 0 24 24"
-                  className="modulo-input-icon"
-                  strokeWidth="2"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-              </div>
+              <input
+                type="date"
+                name="hasta"
+                className="modulo-input w-100"
+                value={filtros.hasta}
+                onChange={handleFiltroChange}
+              />
             </div>
 
             <div className="col-12 col-md-6 col-lg-3">
               <label className="modulo-label d-block mb-1">Personas</label>
-              <select className="modulo-input w-100">
-                <option>Cualquiera</option>
-                <option>2 personas</option>
-                <option>4 personas</option>
-                <option>6 personas</option>
+              <select
+                name="personas"
+                className="modulo-input w-100"
+                value={filtros.personas}
+                onChange={handleFiltroChange}
+              >
+                <option value="Cualquiera">Cualquiera</option>
+                {capacidadesDisponibles.map((cap) => (
+                  <option key={cap} value={cap}>
+                    {cap} personas
+                  </option>
+                ))}
               </select>
             </div>
 
             <div className="col-12 col-md-6 col-lg-3">
               <label className="modulo-label d-block mb-1">Mesa</label>
-              <select className="modulo-input w-100">
-                <option>Todas las mesas</option>
-                <option>Mesa 1</option>
-                <option>Mesa 2</option>
-                <option>Mesa 3</option>
-                <option>Mesa 4</option>
-                <option>Mesa 5</option>
-                <option>Mesa 6</option>
+              <select
+                name="mesa"
+                className="modulo-input w-100"
+                value={filtros.mesa}
+                onChange={handleFiltroChange}
+              >
+                <option value="Todas">Todas las mesas</option>
+                {mesas.map((m) => (
+                  <option key={m.idmesa} value={m.idmesa}>
+                    {m.nombremessa} - {m.ubicacionmesa}
+                  </option>
+                ))}
               </select>
             </div>
 
             <div className="col-12 col-md-6 col-lg-3">
               <label className="modulo-label d-block mb-1">Pago</label>
-              <select className="modulo-input w-100">
-                <option>Todos</option>
-                <option>Pagado</option>
-                <option>Pendiente</option>
+              <select
+                name="pago"
+                className="modulo-input w-100"
+                value={filtros.pago}
+                onChange={handleFiltroChange}
+              >
+                <option value="Todos">Todos</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Yape">Yape</option>
               </select>
             </div>
           </div>
 
           <div className="row g-3">
             <div className="col-12 col-md-6 col-lg-3">
-              <button type="button" className="btn-modulo-outline w-100 py-2">
+              <button
+                type="button"
+                className="btn-modulo-outline w-100 py-2"
+                onClick={limpiarFiltros}
+              >
                 Limpiar filtros
               </button>
             </div>
           </div>
 
           <p className="modulo-text-muted mt-3 mb-3">
-            6 reservas · sin filtros adicionales
+            {reservasFiltradas.length}{" "}
+            {reservasFiltradas.length === 1 ? "reserva" : "reservas"}
           </p>
 
           <div className="table-responsive">
@@ -131,130 +293,83 @@ export default function ModuloReservas() {
                   <th className="fw-bold text-uppercase">FECHA Y HORA</th>
                   <th className="fw-bold text-uppercase">PERSONAS</th>
                   <th className="fw-bold text-uppercase">MESA</th>
+                  <th className="fw-bold text-uppercase">NOTAS</th>
                   <th className="fw-bold text-uppercase">ESTADO</th>
                   <th></th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Luciel Mendoza</span>
-                    <span className="modulo-text-muted d-block">+51 987 451 230</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">4 nov. 2026</span>
-                    <span className="modulo-text-muted d-block">13:30</span>
-                  </td>
-                  <td className="align-middle fw-bold text-white">4</td>
-                  <td className="align-middle fw-bold text-white">Mesa 2 · Salón</td>
-                  <td className="align-middle">
-                    <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago (S/ 40.00)</span>
-                  </td>
-                  <td className="align-middle">
-                    <button type="button" className="btn-modulo-outline">Cancelar</button>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Carlos Quispe</span>
-                    <span className="modulo-text-muted d-block">+51 945 812 609</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">4 nov. 2026</span>
-                    <span className="modulo-text-muted d-block">19:30</span>
-                  </td>
-                  <td className="align-middle fw-bold text-white">2</td>
-                  <td className="align-middle fw-bold text-white">Mesa 1 · Salón</td>
-                  <td className="align-middle">
-                    <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago (S/ 20.00)</span>
-                  </td>
-                  <td className="align-middle">
-                    <button type="button" className="btn-modulo-outline">Cancelar</button>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Valeria Salazar</span>
-                    <span className="modulo-text-muted d-block">+51 912 334 876</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">5 nov. 2026</span>
-                    <span className="modulo-text-muted d-block">14:00</span>
-                  </td>
-                  <td className="align-middle fw-bold text-white">4</td>
-                  <td className="align-middle fw-bold text-white">Mesa 3 · Terraza</td>
-                  <td className="align-middle">
-                    <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago (S/ 40.00)</span>
-                  </td>
-                  <td className="align-middle">
-                    <button type="button" className="btn-modulo-outline">Cancelar</button>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Diego Paredes</span>
-                    <span className="modulo-text-muted d-block">+51 998 765 432</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">6 nov. 2026</span>
-                    <span className="modulo-text-muted d-block">20:30</span>
-                  </td>
-                  <td className="align-middle fw-bold text-white">6</td>
-                  <td className="align-middle fw-bold text-white">Mesa 4 · Terraza</td>
-                  <td className="align-middle">
-                    <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago (S/ 60.00)</span>
-                  </td>
-                  <td className="align-middle">
-                    <button type="button" className="btn-modulo-outline">Cancelar</button>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Andrea Rojas</span>
-                    <span className="modulo-text-muted d-block">+51 956 210 984</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">7 nov. 2026</span>
-                    <span className="modulo-text-muted d-block">13:00</span>
-                  </td>
-                  <td className="align-middle fw-bold text-white">2</td>
-                  <td className="align-middle fw-bold text-white">Mesa 5 · Salón</td>
-                  <td className="align-middle">
-                    <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Confirmada</span>
-                    <span className="modulo-text-muted d-block">Pago (S/ 20.00)</span>
-                  </td>
-                  <td className="align-middle">
-                    <button type="button" className="btn-modulo-outline">Cancelar</button>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Mateo Vargas</span>
-                    <span className="modulo-text-muted d-block">+51 923 654 110</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="d-block fw-bold text-white">3 nov. 2026</span>
-                    <span className="modulo-text-muted d-block">20:00</span>
-                  </td>
-                  <td className="align-middle fw-bold text-white">4</td>
-                  <td className="align-middle fw-bold text-white">Mesa 6 · Terraza</td>
-                  <td className="align-middle">
-                    <span className="modulo-badge-cancel d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1">Cancelada</span>
-                    <span className="modulo-text-muted d-block">Sin cobro</span>
-                  </td>
-                  <td className="align-middle">
-                    <span className="modulo-text-muted">—</span>
-                  </td>
-                </tr>
+                {reservasFiltradas.length > 0 ? (
+                  reservasFiltradas.map((r) => (
+                    <tr key={r.idreserva}>
+                      <td className="align-middle">
+                        <span className="d-block fw-bold text-dark">
+                          {r.nombrecliente}
+                        </span>
+                        <span className="modulo-text-muted d-block">
+                          {r.telefono}
+                        </span>
+                        <span className="modulo-text-muted d-block">
+                          {r.correo}
+                        </span>
+                      </td>
+                      <td className="align-middle">
+                        <span className="d-block fw-bold text-dark">
+                          {r.fechareserva}
+                        </span>
+                        <span className="modulo-text-muted d-block">
+                          {r.horainicio} - {r.horafin}
+                        </span>
+                      </td>
+                      <td className="align-middle fw-bold text-dark">
+                        {r.cantidadpersonas}
+                      </td>
+                      <td className="align-middle fw-bold text-dark">
+                        {r.nombremessa} · {r.ubicacionmesa}
+                      </td>
+                      <td className="align-middle">
+                        <span className="modulo-text-muted">
+                          {r.motivo || "—"}
+                        </span>
+                      </td>
+                      <td className="align-middle">
+                        <span
+                          className={`${
+                            Number(r.estadoreserva) === 1
+                              ? "modulo-badge-ok"
+                              : "modulo-badge-cancel"
+                          } d-inline-block rounded-pill px-2 py-1 fw-semibold mb-1`}
+                        >
+                          {Number(r.estadoreserva) === 1
+                            ? "Confirmada"
+                            : "Cancelada"}
+                        </span>
+                        <span className="modulo-text-muted d-block">
+                          {r.tipopago} (S/ {Number(r.monto).toFixed(2)})
+                        </span>
+                      </td>
+                      <td className="align-middle">
+                        {Number(r.estadoreserva) === 1 ? (
+                          <button
+                            type="button"
+                            className="btn-modulo-outline"
+                            onClick={() => cancelarReserva(r)}
+                          >
+                            Cancelar
+                          </button>
+                        ) : (
+                          <span className="modulo-text-muted">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="7" className="text-center py-4">
+                      No hay reservas en esta vista.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>

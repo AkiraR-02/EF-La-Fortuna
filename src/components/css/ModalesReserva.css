@@ -1,100 +1,107 @@
 .modal-reserva-overlay {
-  z-index: 2000;
-  background-color: rgba(45, 45, 45, 0.55);
+  z-index: 1050;
+  background-color: rgba(43, 31, 37, 0.45);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
 
 .modal-reserva-card {
-  background-color: #161616;
-  border: 1px solid #262626;
+  background-color: #FFF6EC;
+  border: 1px solid #e4d5c4;
+  color: #2b1f25;
   max-width: 390px;
   font-family: 'Montserrat', sans-serif;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 18px 45px rgba(43, 31, 37, 0.25);
 }
 
 .modal-reserva-eyebrow {
   font-family: 'Playfair Display', serif;
   font-size: 0.72rem;
   letter-spacing: 0.6px;
-  color: #c59f60;
+  color: #916479;
 }
 
 .modal-reserva-title {
   font-size: 1.5rem;
+  color: #2b1f25;
 }
 
 .modal-info-row {
-  border-bottom: 1px solid #555555;
+  border-bottom: 1px solid #e4d5c4;
 }
 
 .modal-info-label {
   font-size: 0.75rem;
-  color: #7c7c7c;
+  color: #7a6871;
 }
 
 .modal-info-value {
   font-size: 0.78rem;
-  color: #e8e8e8;
-  font-weight: 500;
+  color: #2b1f25;
+  font-weight: 600;
 }
 
 .modal-total-value {
   font-size: 0.9rem;
-  color: #c59f60;
+  color: #916479;
 }
 
 .btn-modal-cancelar {
   background-color: transparent;
-  border: 1px solid #8a8a8a;
+  color: #916479;
+  border: 1px solid #916479;
   font-size: 0.82rem;
   transition: all 0.2s ease;
 }
 
 .btn-modal-cancelar:hover {
-  border-color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(145, 100, 121, 0.1);
+  color: #916479;
 }
 
 .btn-modal-primary {
+  background-color: #EFD39A;
+  color: #2b1f25;
   font-size: 0.82rem;
-  box-shadow: 0 3px 12px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 12px rgba(74, 46, 59, 0.14);
   transition: all 0.2s ease;
 }
 
 .btn-modal-primary:hover {
-  background-color: #e6e6e6 !important;
+  background-color: #e3c17d;
+  color: #2b1f25;
   transform: translateY(-1px);
 }
 
 .modal-field-label {
   font-size: 0.7rem;
-  color: #cccccc;
+  color: #4a3a42;
 }
 
 .modal-field-input {
-  height: 32px;
-  background-color: #d9d9d9;
+  height: 34px;
+  background-color: #ffffff;
+  border: 1px solid #d8c7b8;
   font-size: 0.82rem;
-  color: #111111;
+  color: #2b1f25;
   outline: none;
 }
 
 .pago-check-circle {
   width: 68px;
   height: 68px;
-  background-color: #c59f60;
+  background-color: #EFD39A;
 }
 
 .pago-check-circle svg {
   width: 28px;
   height: 28px;
-  stroke: #161616;
+  stroke: #2b1f25;
   stroke-width: 2.2;
   fill: none;
 }
 
 .pago-confirmado-text {
   font-size: 0.82rem;
-  color: #d8d8d8;
+  color: #5c4d55;
 }

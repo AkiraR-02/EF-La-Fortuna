@@ -1,4 +1,6 @@
 .nosotros-wrapper {
+  background-color: #FFF6EC;
+  color: #2b1f25;
   font-family: 'Montserrat', sans-serif;
   padding-top: 105px;
 }
@@ -6,30 +8,34 @@
 .nosotros-eyebrow {
   font-size: 0.68rem;
   letter-spacing: 0.8px;
-  color: #b89f6d;
+  color: #916479;
 }
 
 .nosotros-hero-title {
   font-size: 2.65rem;
   font-weight: 800;
   line-height: 1.12;
+  color: #2b1f25;
 }
 
 .nosotros-lead {
   font-size: 0.88rem;
   line-height: 1.55;
-  color: #b0b0b0;
+  color: #5c4d55;
   max-width: 420px;
 }
 
 .nosotros-btn {
+  background-color: #EFD39A;
+  color: #2b1f25;
   font-size: 0.85rem;
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(74, 46, 59, 0.14);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .nosotros-btn:hover {
-  background-color: #e8e8e8 !important;
+  background-color: #e3c17d;
+  color: #2b1f25;
   transform: translateY(-2px);
 }
 
@@ -38,29 +44,31 @@
 }
 
 .nosotros-divider {
-  border-top: 1px solid #303030;
-  opacity: 0.85;
+  border-top: 1px solid #e4d5c4;
+  opacity: 1;
 }
 
 .nosotros-section-title {
   font-size: 2.25rem;
   font-weight: 800;
   line-height: 1.15;
+  color: #2b1f25;
 }
 
 .nosotros-body-text p {
   font-size: 0.88rem;
   line-height: 1.6;
-  color: #b5b5b5;
+  color: #5c4d55;
 }
 
 .nosotros-cta-band {
-  background-color: #141414;
-  border-bottom: 1px solid #1f1f1f;
+  background-color: #f6e9da;
+  border-top: 1px solid #e6d8c8;
 }
 
 .nosotros-cta-title {
   font-size: 2.4rem;
   font-weight: 800;
   line-height: 1.14;
+  color: #2b1f25;
 }

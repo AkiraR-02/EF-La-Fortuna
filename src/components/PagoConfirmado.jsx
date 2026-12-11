@@ -9,7 +9,7 @@ export default function PagoConfirmado() {
       <Reservaciones />
 
       <div className="modal-reserva-overlay position-fixed top-0 start-0 w-100 vh-100 d-flex align-items-center justify-content-center p-3">
-        <div className="modal-reserva-card w-100 rounded-4 p-4 text-white text-center">
+        <div className="modal-reserva-card w-100 rounded-4 p-4 text-center">
           <span className="modal-reserva-eyebrow d-block fw-semibold text-uppercase mb-1">PAGO</span>
           <h2 className="modal-reserva-title fw-semibold mb-0">Pago confirmado</h2>
 
@@ -27,7 +27,7 @@ export default function PagoConfirmado() {
             Tu pago se realizó correctamente.
           </p>
 
-          <Link to="/reservaciones" className="btn-modal-primary d-block w-100 rounded-pill bg-white text-dark text-center text-decoration-none fw-bold py-2">
+          <Link to="/reservaciones" className="btn-modal-primary d-block w-100 rounded-pill text-dark text-center text-decoration-none fw-bold py-2">
             Continuar
           </Link>
         </div>

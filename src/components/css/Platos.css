@@ -1,4 +1,6 @@
 .platos-wrapper {
+  background-color: #FFF6EC;
+  color: #2b1f25;
   font-family: 'Montserrat', sans-serif;
   padding: 110px 0 80px 0;
 }
@@ -6,70 +8,69 @@
 .carta-main-title {
   font-size: 2.55rem;
   font-weight: 900;
+  color: #2b1f25;
 }
 
 .carta-subtitle {
   font-size: 0.85rem;
   line-height: 1.5;
-  color: #a8a8a8;
+  color: #5c4d55;
   max-width: 390px;
 }
 
 .carta-search-label {
   font-size: 0.78rem;
   font-weight: 500;
-  color: #d6d6d6;
+  color: #4a3a42;
 }
 
 .carta-search-input {
   max-width: 280px;
-  height: 34px;
-  background-color: #dcdcdc;
+  height: 36px;
+  background-color: #ffffff;
+  border: 1px solid #d8c7b8;
   font-size: 0.85rem;
-  color: #111111;
+  color: #2b1f25;
   outline: none;
 }
 
 .carta-filter-btn {
   background-color: transparent;
-  color: #cfcfcf;
-  border: 1px solid #4a4a4a;
+  color: #916479;
+  border: 1px solid #916479;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
 
 .carta-filter-btn.active {
-  background-color: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
-  font-weight: 600;
+  background-color: #EFD39A;
+  color: #2b1f25;
+  border-color: #EFD39A;
 }
 
 .carta-filter-btn:hover {
-  border-color: #ffffff;
-  color: #ffffff;
-}
-
-.carta-filter-btn.active:hover {
-  color: #000000;
+  background-color: #EFD39A;
+  border-color: #EFD39A;
+  color: #2b1f25;
 }
 
 .carta-card {
-  background-color: #181818;
-  border: 1px solid #222222;
+  background-color: #ffffff;
+  border: 1px solid #e6d8c8;
+  box-shadow: 0 4px 14px rgba(74, 46, 59, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .carta-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-  border-color: #303030;
+  box-shadow: 0 10px 24px rgba(74, 46, 59, 0.14);
+  border-color: #d6c2b0;
 }
 
 .carta-img-wrapper {
   height: 155px;
-  background-color: #121212;
+  background-color: #f4eadf;
 }
 
 .carta-img {
@@ -78,32 +79,35 @@
 
 .carta-dish-title {
   font-size: 1.05rem;
+  color: #2b1f25;
 }
 
 .carta-dish-price {
-  font-size: 0.72rem;
-  color: #b89f6d;
+  font-size: 0.78rem;
+  color: #916479;
 }
 
 .carta-dish-tag {
   font-size: 0.65rem;
   letter-spacing: 0.5px;
-  color: #b89f6d;
+  color: #916479;
 }
 
 .carta-dish-desc {
   font-size: 0.76rem;
   line-height: 1.45;
-  color: #a8a8a8;
+  color: #5c4d55;
 }
 
 .carta-more-btn {
+  background-color: #EFD39A;
+  color: #2b1f25;
   font-size: 0.85rem;
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 14px rgba(74, 46, 59, 0.14);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .carta-more-btn:hover {
-  background-color: #e8e8e8 !important;
+  background-color: #e3c17d;
   transform: translateY(-2px);
 }

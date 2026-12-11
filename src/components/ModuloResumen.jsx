@@ -15,28 +15,28 @@ export default function ModuloResumen() {
           <div className="col">
             <div className="modulo-card p-3 h-100">
               <span className="modulo-label d-block mb-3">Reservas próximas</span>
-              <p className="fs-4 fw-bold text-white mb-0">5</p>
+              <p className="fs-4 fw-bold text-dark mb-0">5</p>
             </div>
           </div>
 
           <div className="col">
             <div className="modulo-card p-3 h-100">
               <span className="modulo-label d-block mb-3">Mesas activas</span>
-              <p className="fs-4 fw-bold text-white mb-0">6</p>
+              <p className="fs-4 fw-bold text-dark mb-0">6</p>
             </div>
           </div>
 
           <div className="col">
             <div className="modulo-card p-3 h-100">
               <span className="modulo-label d-block mb-3">Platos disponibles</span>
-              <p className="fs-4 fw-bold text-white mb-0">6</p>
+              <p className="fs-4 fw-bold text-dark mb-0">6</p>
             </div>
           </div>
 
           <div className="col">
             <div className="modulo-card p-3 h-100">
               <span className="modulo-label d-block mb-3">Días abiertos</span>
-              <p className="fs-4 fw-bold text-white mb-0">6</p>
+              <p className="fs-4 fw-bold text-dark mb-0">6</p>
             </div>
           </div>
         </div>
@@ -58,15 +58,15 @@ export default function ModuloResumen() {
               <tbody>
                 <tr>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Luciel Mendoza</span>
+                    <span className="d-block fw-bold text-dark">Luciel Mendoza</span>
                     <span className="modulo-text-muted d-block">+51 987 451 230</span>
                   </td>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">4 nov. 2026</span>
+                    <span className="d-block fw-bold text-dark">4 nov. 2026</span>
                     <span className="modulo-text-muted d-block">13:30</span>
                   </td>
-                  <td className="align-middle fw-bold text-white">4</td>
-                  <td className="align-middle fw-bold text-white">Mesa 2</td>
+                  <td className="align-middle fw-bold text-dark">4</td>
+                  <td className="align-middle fw-bold text-dark">Mesa 2</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold">Confirmada</span>
                   </td>
@@ -74,15 +74,15 @@ export default function ModuloResumen() {
 
                 <tr>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Carlos Quispe</span>
+                    <span className="d-block fw-bold text-dark">Carlos Quispe</span>
                     <span className="modulo-text-muted d-block">+51 945 812 609</span>
                   </td>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">4 nov. 2026</span>
+                    <span className="d-block fw-bold text-dark">4 nov. 2026</span>
                     <span className="modulo-text-muted d-block">19:30</span>
                   </td>
-                  <td className="align-middle fw-bold text-white">2</td>
-                  <td className="align-middle fw-bold text-white">Mesa 1</td>
+                  <td className="align-middle fw-bold text-dark">2</td>
+                  <td className="align-middle fw-bold text-dark">Mesa 1</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold">Confirmada</span>
                   </td>
@@ -90,15 +90,15 @@ export default function ModuloResumen() {
 
                 <tr>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Valeria Salazar</span>
+                    <span className="d-block fw-bold text-dark">Valeria Salazar</span>
                     <span className="modulo-text-muted d-block">+51 912 334 876</span>
                   </td>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">5 nov. 2026</span>
+                    <span className="d-block fw-bold text-dark">5 nov. 2026</span>
                     <span className="modulo-text-muted d-block">14:00</span>
                   </td>
-                  <td className="align-middle fw-bold text-white">4</td>
-                  <td className="align-middle fw-bold text-white">Mesa 3</td>
+                  <td className="align-middle fw-bold text-dark">4</td>
+                  <td className="align-middle fw-bold text-dark">Mesa 3</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold">Confirmada</span>
                   </td>
@@ -106,15 +106,15 @@ export default function ModuloResumen() {
 
                 <tr>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Diego Paredes</span>
+                    <span className="d-block fw-bold text-dark">Diego Paredes</span>
                     <span className="modulo-text-muted d-block">+51 998 765 432</span>
                   </td>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">6 nov. 2026</span>
+                    <span className="d-block fw-bold text-dark">6 nov. 2026</span>
                     <span className="modulo-text-muted d-block">20:30</span>
                   </td>
-                  <td className="align-middle fw-bold text-white">6</td>
-                  <td className="align-middle fw-bold text-white">Mesa 4</td>
+                  <td className="align-middle fw-bold text-dark">6</td>
+                  <td className="align-middle fw-bold text-dark">Mesa 4</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold">Confirmada</span>
                   </td>
@@ -122,15 +122,15 @@ export default function ModuloResumen() {
 
                 <tr>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">Andrea Rojas</span>
+                    <span className="d-block fw-bold text-dark">Andrea Rojas</span>
                     <span className="modulo-text-muted d-block">+51 956 210 984</span>
                   </td>
                   <td className="align-middle">
-                    <span className="d-block fw-bold text-white">7 nov. 2026</span>
+                    <span className="d-block fw-bold text-dark">7 nov. 2026</span>
                     <span className="modulo-text-muted d-block">13:00</span>
                   </td>
-                  <td className="align-middle fw-bold text-white">2</td>
-                  <td className="align-middle fw-bold text-white">Mesa 5</td>
+                  <td className="align-middle fw-bold text-dark">2</td>
+                  <td className="align-middle fw-bold text-dark">Mesa 5</td>
                   <td className="align-middle">
                     <span className="modulo-badge-ok d-inline-block rounded-pill px-2 py-1 fw-semibold">Confirmada</span>
                   </td>
